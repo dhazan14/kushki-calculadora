@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculadora de Costo de Procesamiento · Kushki</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--teal:#00B2A4;--teal-light:#E0F7F6;--teal-dark:#007A70;--navy:#0D1B2A;--navy-mid:#1A2D40;--bg:#F3F5F7;--surface:#FFFFFF;--surface-2:#F8FAFB;--border:#E2E8EE;--border-soft:#EEF2F6;--text-1:#0D1B2A;--text-2:#4A6180;--text-3:#7A95B0;--green:#22C55E;--green-bg:#F0FDF4;--red:#EF4444;--red-bg:#FEF2F2;--amber:#F59E0B;--amber-bg:#FFFBEB;--r:12px;--rs:8px}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text-1);min-height:100vh;font-size:14px;line-height:1.6}
+.header{background:var(--navy)}
+.hinner{max-width:1000px;margin:0 auto;padding:18px 32px;display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo-k{width:38px;height:38px;background:var(--teal);border-radius:9px;display:flex;align-items:center;justify-content:center;font-family:'DM Sans',sans-serif;font-size:20px;font-weight:600;color:#fff;letter-spacing:-0.04em;line-height:1;user-select:none}
+.logo-name{font-size:18px;font-weight:600;letter-spacing:-0.025em;color:#fff}
+.logo-name em{color:var(--teal);font-style:normal}
+.hbadge{background:rgba(0,178,164,0.12);color:var(--teal);border:1px solid rgba(0,178,164,0.25);padding:4px 11px;border-radius:20px;font-size:11px;font-weight:500;letter-spacing:.05em;text-transform:uppercase}
+.hero{background:linear-gradient(140deg,var(--navy) 0%,#112233 55%,#0C2030 100%);padding:36px 32px 50px;border-bottom:3px solid var(--teal)}
+.hcontent{max-width:1000px;margin:0 auto}
+.hero h1{color:#fff;font-size:26px;font-weight:600;letter-spacing:-.03em;margin-bottom:7px}
+.hero h1 span{color:var(--teal)}
+.hero p{color:rgba(255,255,255,.45);font-size:13px;font-weight:300;max-width:520px;line-height:1.7}
+.main{max-width:1000px;margin:0 auto;padding:26px 32px 40px}
+.card{background:var(--surface);border-radius:var(--r);border:1px solid var(--border);box-shadow:0 1px 3px rgba(0,0,0,.05),0 4px 14px rgba(0,0,0,.04);overflow:hidden;margin-bottom:18px}
+.card-hd{padding:13px 20px;border-bottom:1px solid var(--border-soft);display:flex;align-items:center;gap:9px;background:var(--surface-2)}
+.card-ico{width:25px;height:25px;border-radius:6px;display:flex;align-items:center;justify-content:center;background:var(--teal-light);flex-shrink:0}
+.card-ico svg{width:13px;height:13px;color:var(--teal-dark)}
+.card-title{font-size:11px;font-weight:700;color:var(--text-1);letter-spacing:.06em;text-transform:uppercase}
+.card-body{padding:18px 20px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media(max-width:700px){.g2,.g3,.g4,.cg{grid-template-columns:1fr!important}.main,.hinner{padding-left:16px;padding-right:16px}.hero{padding:22px 16px 36px}}
+.field{margin-bottom:11px}
+.field:last-child{margin-bottom:0}
+label{display:block;font-size:10px;font-weight:700;color:var(--text-2);letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
+input[type=text],input[type=number]{width:100%;padding:8px 11px;border:1px solid var(--border);border-radius:var(--rs);font-family:'DM Sans',sans-serif;font-size:13px;color:var(--text-1);background:var(--surface);transition:border-color .15s;outline:none}
+input[type=text]:focus,input[type=number]:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(0,178,164,.1)}
+.sfx{position:relative;display:flex;align-items:center}
+.sfx input{padding-right:32px;font-family:'DM Mono',monospace}
+.sfx-lbl{position:absolute;right:10px;font-size:11px;color:var(--text-3);font-weight:500;pointer-events:none}
+.sfx-pre{position:absolute;left:10px;font-size:11px;color:var(--text-3);font-weight:500;pointer-events:none}
+.sfx input.has-pre{padding-left:22px}
+.rr{display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border-soft);gap:10px}
+.rr:last-child{border-bottom:none}
+.rl{font-size:12px;color:var(--text-2);display:flex;align-items:center;gap:6px;flex:1;min-width:80px}
+.rdot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.rdot.db{background:var(--teal)}.rdot.cr{background:#6366F1}.rdot.pp{background:var(--amber)}.rdot.ix{background:#EC4899}
+.rate-inputs{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ri-pct{width:90px}.ri-fix{width:116px}
+.rate-sep{font-size:12px;color:var(--text-3);white-space:nowrap;font-weight:500}
+.mix-warn{display:none;margin-top:8px;padding:7px 12px;background:var(--amber-bg);border:1px solid rgba(245,158,11,.25);border-radius:var(--rs);font-size:12px;color:#92400E}
+.mix-warn.on{display:block}
+.cg{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px}
+.pcard{border:1px solid var(--border);border-radius:var(--r);overflow:hidden}
+.pcard.kk{border-color:var(--teal);border-width:2px}
+.phd{padding:11px 14px;display:flex;align-items:center;gap:8px}
+.phd.kt{background:var(--teal)}.phd.cp{background:var(--navy)}
+.pname{font-size:13px;font-weight:600;color:#fff;flex:1}
+.pbadge{font-size:10px;padding:2px 7px;border-radius:10px;font-weight:500;background:rgba(255,255,255,.2);color:#fff;text-transform:uppercase;letter-spacing:.04em}
+.pbody{padding:12px 14px;background:var(--surface)}
+.cbtn{width:100%;padding:12px;background:var(--teal);color:#fff;border:none;border-radius:var(--rs);font-family:'DM Sans',sans-serif;font-size:14px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:background .15s,transform .1s}
+.cbtn:hover{background:var(--teal-dark)}.cbtn:active{transform:scale(.99)}.cbtn svg{width:15px;height:15px}
+.res{display:none}.res.on{display:block}
+.cbar{background:var(--navy);border-radius:var(--r);padding:13px 20px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:18px}
+.ci{display:flex;flex-direction:column}
+.ci-l{font-size:10px;font-weight:600;color:rgba(255,255,255,.38);letter-spacing:.06em;text-transform:uppercase}
+.ci-v{font-size:13px;font-weight:500;color:#fff}.ci-v.t{color:var(--teal);font-size:15px}
+.csep{width:1px;height:28px;background:rgba(255,255,255,.1)}
+.pbtn{display:inline-flex;align-items:center;gap:7px;padding:8px 15px;background:var(--navy);color:#fff;border:none;border-radius:var(--rs);font-family:'DM Sans',sans-serif;font-size:12px;font-weight:500;cursor:pointer;transition:background .15s}
+.pbtn:hover{background:var(--navy-mid)}.pbtn svg{width:14px;height:14px}
+.sc3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}
+@media(max-width:600px){.sc3{grid-template-columns:1fr}}
+.scard{padding:14px 16px;border-radius:var(--r);border:1px solid var(--border);background:var(--surface);position:relative;overflow:hidden}
+.scard::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+.scard.neu::before{background:var(--text-3)}.scard.win::before{background:var(--green)}.scard.los::before{background:var(--red)}
+.sc-lbl{font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--text-3);margin-bottom:3px}
+.sc-val{font-family:'DM Mono',monospace;font-size:18px;font-weight:500;color:var(--text-1);margin-bottom:2px}
+.sc-sub{font-size:11px;color:var(--text-3)}
+.cg-win{color:var(--green)}.cg-los{color:var(--red)}
+.bt{width:100%;border-collapse:collapse;font-size:12px}
+.bt th{padding:8px 12px;text-align:left;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--text-3);border-bottom:1px solid var(--border);white-space:nowrap}
+.bt th.r,.bt td.r{text-align:right}
+.bt td{padding:9px 12px;border-bottom:1px solid var(--border-soft);vertical-align:middle}
+.bt tr:last-child td{border-bottom:none}.bt tr:hover td{background:var(--surface-2)}
+.bt .tr td{font-weight:600;background:var(--surface-2)!important;border-top:2px solid var(--border)}
+.mpill{display:inline-flex;align-items:center;gap:5px;padding:3px 8px;border-radius:10px;font-size:11px;font-weight:500}
+.p-db{background:rgba(0,178,164,.1);color:var(--teal-dark)}.p-cr{background:rgba(99,102,241,.1);color:#4338CA}
+.p-pp{background:rgba(245,158,11,.1);color:#92400E}.p-ix{background:rgba(236,72,153,.1);color:#9D174D}
+.mono{font-family:'DM Mono',monospace;font-size:12px}
+.dp{font-size:11px;font-weight:600;color:var(--green);background:var(--green-bg);padding:2px 7px;border-radius:6px;display:inline-block}
+.dn{font-size:11px;font-weight:600;color:var(--red);background:var(--red-bg);padding:2px 7px;border-radius:6px;display:inline-block}
+.dz{font-size:11px;color:var(--text-3);padding:2px 7px;border-radius:6px;display:inline-block;background:var(--bg)}
+.ptag{display:inline-block;padding:2px 7px;border-radius:6px;font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.pk{background:rgba(0,178,164,.12);color:var(--teal-dark)}.pc{background:rgba(13,27,42,.08);color:var(--navy)}
+.br{display:flex;align-items:center;gap:10px;margin-bottom:5px}
+.bml{font-size:11px;color:var(--text-2);width:140px;flex-shrink:0}
+.bt2{flex:1;height:18px;background:var(--bg);border-radius:4px;overflow:hidden}
+.bf{height:100%;border-radius:4px;display:flex;align-items:center;justify-content:flex-end;padding-right:6px;font-family:'DM Mono',monospace;font-size:10px;font-weight:500;color:#fff;transition:width .6s ease;min-width:60px;white-space:nowrap}
+.bfc{height:100%;border-radius:4px;display:flex;align-items:center;justify-content:flex-end;padding-right:6px;font-family:'DM Mono',monospace;font-size:10px;font-weight:500;color:#fff;transition:width .6s ease;min-width:60px;white-space:nowrap;opacity:.32}
+.vb{padding:14px 18px;border-radius:var(--r);border:1px solid;display:flex;align-items:flex-start;gap:12px;margin-bottom:18px}
+.vb.win{background:var(--green-bg);border-color:rgba(34,197,94,.3)}.vb.los{background:var(--red-bg);border-color:rgba(239,68,68,.3)}
+.vi{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
+.vi.win{background:rgba(34,197,94,.15)}.vi.los{background:rgba(239,68,68,.15)}.vi svg{width:14px;height:14px}
+.vt{font-size:13px;font-weight:600;margin-bottom:3px}.vt.win{color:#15803D}.vt.los{color:#B91C1C}
+.vbody{font-size:12px;color:var(--text-2);line-height:1.65}
+.inote{font-size:11px;color:var(--text-3);display:flex;align-items:center;gap:5px;margin-top:8px}
+footer{max-width:1000px;margin:0 auto;padding:10px 32px 28px;text-align:center;font-size:11px;color:var(--text-3)}
+@media print{*{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}body{background:#fff!important}.hero{padding:16px 24px 22px!important}.hero h1{font-size:19px!important}.main{padding:12px 24px!important}.card{box-shadow:none!important;border:1px solid #ddd!important;margin-bottom:12px!important}.cbtn,.pbtn,.no-print,footer,.hero p{display:none!important}.res{display:block!important}.bt{font-size:10px}.bt th,.bt td{padding:5px 8px!important}.sc3{grid-template-columns:repeat(3,1fr)!important}.cg{grid-template-columns:1fr 1fr!important}.cbar,.vb{page-break-inside:avoid}.pf{display:block!important;text-align:center;font-size:10px;color:#aaa;margin-top:18px;border-top:1px solid #eee;padding-top:8px}@page{margin:13mm 11mm;size:A4}}
+.pf{display:none}
+</style>
+</head>
+<body>
+<div class="header"><div class="hinner"><div class="logo"><div class="logo-k">K</div><div class="logo-name">kushki<em>.</em></div></div><div class="hbadge">Herramienta Comercial</div></div></div>
+<div class="hero"><div class="hcontent"><h1>Calculadora de <span>Costo de Procesamiento</span></h1><p>Ingresa el volumen transaccional y las condiciones comerciales de cada proveedor para comparar el costo real de procesamiento.</p></div></div>
+<div class="main">
+<div class="card"><div class="card-hd"><div class="card-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="5" r="3"/><path d="M2 14c0-3 2.7-5 6-5s6 2 6 5"/></svg></div><div class="card-title">Paso 1 — Información del cliente</div></div><div class="card-body"><div class="g3"><div class="field"><label>Nombre del cliente / empresa</label><input type="text" id="clientName" placeholder="ej. Ripley, Farmacias Cruz Verde..."></div><div class="field"><label>Vertical / industria</label><input type="text" id="clientVertical" placeholder="ej. Retail, Salud, E-Commerce..."></div><div class="field"><label>Ejecutivo a cargo</label><input type="text" id="clientExec" placeholder="ej. David Hazan"></div></div></div></div>
+<div class="card"><div class="card-hd"><div class="card-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="12" height="12" rx="2"/><path d="M5 8h6M5 5.5h4M5 10.5h3"/></svg></div><div class="card-title">Paso 2 — Volumen transaccional</div></div><div class="card-body"><div class="g2" style="margin-bottom:14px"><div class="field"><label>Cantidad de transacciones / mes</label><input type="text" id="txCount" placeholder="10.000" oninput="fmtInput(this)" inputmode="numeric"></div><div class="field"><label>Ticket promedio (USD)</label><div class="sfx"><span class="sfx-pre">$</span><input type="text" id="avgTicket" class="has-pre" placeholder="150.00" oninput="fmtInputDec(this)" inputmode="decimal"></div></div></div><div class="g4"><div class="field"><label>% Débito</label><div class="sfx"><input type="number" id="pD" placeholder="65" min="0" max="100" step="0.1"><span class="sfx-lbl">%</span></div></div><div class="field"><label>% Crédito</label><div class="sfx"><input type="number" id="pC" placeholder="20" min="0" max="100" step="0.1"><span class="sfx-lbl">%</span></div></div><div class="field"><label>% Prepago</label><div class="sfx"><input type="number" id="pP" placeholder="10" min="0" max="100" step="0.1"><span class="sfx-lbl">%</span></div></div><div class="field"><label>% Internacional</label><div class="sfx"><input type="number" id="pI" placeholder="5" min="0" max="100" step="0.1"><span class="sfx-lbl">%</span></div></div></div><div class="mix-warn" id="mixW">⚠ La suma de los porcentajes es <strong id="mixS">0%</strong>. Debe totalizar 100%.</div></div></div>
+<div class="card"><div class="card-hd"><div class="card-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6"/><path d="M8 4v4l3 2"/></svg></div><div class="card-title">Paso 3 — Condiciones comerciales</div></div><div class="card-body"><div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;padding:9px 13px;background:var(--surface-2);border:1px solid var(--border-soft);border-radius:var(--rs);flex-wrap:wrap"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="var(--text-3)" stroke-width="1.5"><circle cx="8" cy="8" r="6"/><path d="M8 7v5M8 5.5v.5"/></svg><span style="font-size:12px;color:var(--text-2)">Cada método acepta <strong>% sobre el monto</strong> y/o un <strong>costo fijo USD/tx</strong>. Dejar en 0 lo que no aplique.</span></div>
+<div class="cg">
+<div class="pcard kk"><div class="phd kt"><div class="pname">Kushki</div><div class="pbadge">Tu propuesta</div></div><div class="pbody">
+<div class="rr"><span class="rl"><span class="rdot db"></span>Débito</span><div class="rate-inputs"><div class="sfx ri-pct"><input type="number" id="kDp" placeholder="1.20" step="0.01" min="0"><span class="sfx-lbl">%</span></div><span class="rate-sep">+</span><div class="sfx ri-fix"><span class="sfx-pre">$</span><input type="text" id="kDf" placeholder="0.00" inputmode="decimal" class="has-pre"></div></div></div>
+<div class="rr"><span class="rl"><span class="rdot cr"></span>Crédito</span><div class="rate-inputs"><div class="sfx ri-pct"><input type="number" id="kCp" placeholder="2.50" step="0.01" min="0"><span class="sfx-lbl">%</span></div><span class="rate-sep">+</span><div class="sfx ri-fix"><span class="sfx-pre">$</span><input type="text" id="kCf" placeholder="0.00" inputmode="decimal" class="has-pre"></div></div></div>
+<div class="rr"><span class="rl"><span class="rdot pp"></span>Prepago</span><div class="rate-inputs"><div class="sfx ri-pct"><input type="number" id="kPp" placeholder="1.80" step="0.01" min="0"><span class="sfx-lbl">%</span></div><span class="rate-sep">+</span><div class="sfx ri-fix"><span class="sfx-pre">$</span><input type="text" id="kPf" placeholder="0.00" inputmode="decimal" class="has-pre"></div></div></div>
+<div class="rr"><span class="rl"><span class="rdot ix"></span>Internacional</span><div class="rate-inputs"><div class="sfx ri-pct"><input type="number" id="kIp" placeholder="3.50" step="0.01" min="0"><span class="sfx-lbl">%</span></div><span class="rate-sep">+</span><div class="sfx ri-fix"><span class="sfx-pre">$</span><input type="text" id="kIf" placeholder="0.00" inputmode="decimal" class="has-pre"></div></div></div>
+</div></div>
+<div class="pcard"><div class="phd cp"><div class="pname" id="cnh">Competencia</div><div class="pbadge">Proveedor actual</div></div><div class="pbody">
+<div class="field" style="margin-bottom:10px"><label>Nombre del proveedor</label><input type="text" id="compName" placeholder="ej. Transbank, GetNet..."></div>
+<div class="rr"><span class="rl"><span class="rdot db"></span>Débito</span><div class="rate-inputs"><div class="sfx ri-pct"><input type="number" id="cDp" placeholder="1.70" step="0.01" min="0"><span class="sfx-lbl">%</span></div><span class="rate-sep">+</span><div class="sfx ri-fix"><span class="sfx-pre">$</span><input type="text" id="cDf" placeholder="0.00" inputmode="decimal" class="has-pre"></div></div></div>
+<div class="rr"><span class="rl"><span class="rdot cr"></span>Crédito</span><div class="rate-inputs"><div class="sfx ri-pct"><input type="number" id="cCp" placeholder="2.20" step="0.01" min="0"><span class="sfx-lbl">%</span></div><span class="rate-sep">+</span><div class="sfx ri-fix"><span class="sfx-pre">$</span><input type="text" id="cCf" placeholder="0.00" inputmode="decimal" class="has-pre"></div></div></div>
+<div class="rr"><span class="rl"><span class="rdot pp"></span>Prepago</span><div class="rate-inputs"><div class="sfx ri-pct"><input type="number" id="cPp" placeholder="2.00" step="0.01" min="0"><span class="sfx-lbl">%</span></div><span class="rate-sep">+</span><div class="sfx ri-fix"><span class="sfx-pre">$</span><input type="text" id="cPf" placeholder="0.00" inputmode="decimal" class="has-pre"></div></div></div>
+<div class="rr"><span class="rl"><span class="rdot ix"></span>Internacional</span><div class="rate-inputs"><div class="sfx ri-pct"><input type="number" id="cIp" placeholder="3.80" step="0.01" min="0"><span class="sfx-lbl">%</span></div><span class="rate-sep">+</span><div class="sfx ri-fix"><span class="sfx-pre">$</span><input type="text" id="cIf" placeholder="0.00" inputmode="decimal" class="has-pre"></div></div></div>
+</div></div>
+</div>
+<button class="cbtn" onclick="calc()"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg>Calcular y comparar</button>
+</div></div>
+<div class="res" id="res">
+<div class="cbar" id="cbar"></div>
+<div style="display:flex;justify-content:flex-end;margin-bottom:14px" class="no-print"><button class="pbtn" onclick="window.print()"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 1h6l4 4v10H4V1z"/><path d="M9 1v4h4"/><path d="M6 9h4M6 11.5h2.5"/></svg>Exportar a PDF</button></div>
+<div class="sc3" id="sc3"></div>
+<div class="card"><div class="card-hd"><div class="card-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 4h12M2 8h12M2 12h12M6 2v12M10 2v12"/></svg></div><div class="card-title">Desglose por método de pago</div></div><div class="card-body" style="padding:0;overflow-x:auto"><table class="bt" id="tbl"></table></div></div>
+<div class="card"><div class="card-hd"><div class="card-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="9" width="3" height="5" rx="1"/><rect x="6.5" y="5" width="3" height="9" rx="1"/><rect x="11" y="2" width="3" height="12" rx="1"/></svg></div><div class="card-title">Comparación visual — costo mensual por segmento</div></div><div class="card-body"><div id="bars"></div><div class="inote"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6"/><path d="M8 7v5M8 5.5v.5"/></svg>Barra sólida = Kushki · Barra semitransparente = competencia. Valores en USD/mes.</div></div></div>
+<div id="vdict"></div><div class="pf" id="pf"></div>
+</div></div>
+<footer>Desarrollado por DHM</footer>
+<script>
+function fmtInput(el){const r=el.value.replace(/./g,'').replace(/D/g,'');el.value=r?parseInt(r,10).toLocaleString('es-CL'):'';}
+function fmtInputDec(el){el.value=el.value.replace(/[^d.,]/g,'').replace(',','.');}
+function parseL(s){if(!s)return 0;return parseFloat(s.replace(/./g,'').replace(',','.'))||0;}
+function parseD(s){if(!s)return 0;return parseFloat(s.replace(',','.'))||0;}
+function n(v){return parseFloat(v)||0;}
+function fmtUSD(v){return '$ '+Math.abs(v).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fmtUSDshort(v){if(v>=1000000)return '$ '+(v/1000000).toFixed(2)+'M';if(v>=1000)return '$ '+(v/1000).toFixed(1)+'K';return fmtUSD(v);}
+function fmtN(v){return Math.round(v).toLocaleString('en-US');}
+function fmtPct(v){return v.toFixed(2)+'%';}
+document.getElementById('compName').addEventListener('input',function(){document.getElementById('cnh').textContent=this.value.trim()||'Competencia';});
+function checkMix(){const s=['pD','pC','pP','pI'].reduce((a,id)=>a+n(document.getElementById(id).value),0);document.getElementById('mixS').textContent=s.toFixed(1)+'%';document.getElementById('mixW').classList.toggle('on',s!==0&&Math.abs(s-100)>0.1);}
+['pD','pC','pP','pI'].forEach(id=>document.getElementById(id).addEventListener('input',checkMix));
+function calc(){
+const txT=parseL(document.getElementById('txCount').value);
+const tic=parseD(document.getElementById('avgTicket').value);
+if(!txT||!tic){alert('Ingresa cantidad de transacciones y ticket promedio.');return;}
+const pcts={D:n(document.getElementById('pD').value),C:n(document.getElementById('pC').value),P:n(document.getElementById('pP').value),I:n(document.getElementById('pI').value)};
+const sumP=Object.values(pcts).reduce((a,b)=>a+b,0);
+if(Math.abs(sumP-100)>0.5){alert('Porcentajes deben sumar 100%. Actual: '+sumP.toFixed(1)+'%.');return;}
+const K={Dp:n(document.getElementById('kDp').value),Df:parseD(document.getElementById('kDf').value),Cp:n(document.getElementById('kCp').value),Cf:parseD(document.getElementById('kCf').value),Pp:n(document.getElementById('kPp').value),Pf:parseD(document.getElementById('kPf').value),Ip:n(document.getElementById('kIp').value),If:parseD(document.getElementById('kIf').value)};
+const C={Dp:n(document.getElementById('cDp').value),Df:parseD(document.getElementById('cDf').value),Cp:n(document.getElementById('cCp').value),Cf:parseD(document.getElementById('cCf').value),Pp:n(document.getElementById('cPp').value),Pf:parseD(document.getElementById('cPf').value),Ip:n(document.getElementById('cIp').value),If:parseD(document.getElementById('cIf').value)};
+const cn=document.getElementById('compName').value.trim()||'Competencia';
+const clN=document.getElementById('clientName').value.trim()||'—';
+const clV=document.getElementById('clientVertical').value.trim()||'—';
+const clE=document.getElementById('clientExec').value.trim()||'—';
+const tod=new Date().toLocaleDateString('es-CL',{day:'2-digit',month:'long',year:'numeric'});
+const vol=txT*tic;
+function mD(p,kp,kf,cp,cf){const t=txT*(p/100),v=vol*(p/100);return{t,v,kC:v*(kp/100)+t*kf,cC:v*(cp/100)+t*cf};}
+const M={D:mD(pcts.D,K.Dp,K.Df,C.Dp,C.Df),C:mD(pcts.C,K.Cp,K.Cf,C.Cp,C.Cf),P:mD(pcts.P,K.Pp,K.Pf,C.Pp,C.Pf),I:mD(pcts.I,K.Ip,K.If,C.Ip,C.If)};
+const kT=M.D.kC+M.C.kC+M.P.kC+M.I.kC;
+const cT=M.D.cC+M.C.cC+M.P.cC+M.I.cC;
+const d=cT-kT,dP=cT>0?(d/cT)*100:0,w=kT<=cT;
+const eK=vol>0?(kT/vol)*100:0,eC=vol>0?(cT/vol)*100:0;
+document.getElementById('cbar').innerHTML=`<div class="ci"><span class="ci-l">Cliente</span><span class="ci-v t">${clN}</span></div><div class="csep"></div><div class="ci"><span class="ci-l">Vertical</span><span class="ci-v">${clV}</span></div><div class="csep"></div><div class="ci"><span class="ci-l">Ejecutivo</span><span class="ci-v">${clE}</span></div><div class="csep"></div><div class="ci"><span class="ci-l">vs.</span><span class="ci-v">${cn}</span></div><div class="csep"></div><div class="ci"><span class="ci-l">Fecha</span><span class="ci-v">${tod}</span></div>`;
+document.getElementById('sc3').innerHTML=`<div class="scard neu"><div class="sc-lbl">Volumen mensual</div><div class="sc-val">${fmtUSD(vol)}</div><div class="sc-sub">${fmtN(txT)} tx · ticket ${fmtUSD(tic)}</div></div><div class="scard ${w?'win':'los'}"><div class="sc-lbl">Costo mensual Kushki</div><div class="sc-val ${w?'cg-win':'cg-los'}">${fmtUSD(kT)}</div><div class="sc-sub">Tasa efectiva: ${fmtPct(eK)} · ${cn}: ${fmtPct(eC)}</div></div><div class="scard ${w?'win':'los'}"><div class="sc-lbl">${w?'Ahorro mensual con Kushki':'Diferencia mensual'}</div><div class="sc-val ${w?'cg-win':'cg-los'}">${w?'+':'−'}${fmtUSD(Math.abs(d))}</div><div class="sc-sub">${Math.abs(dP).toFixed(1)}% ${w?'menos':'más caro'} · ${w?'+':'−'}${fmtUSD(Math.abs(d*12))} al año</div></div>`;
+const rows=[{name:'Débito',pil:'db',pcls:'p-db',pct:pcts.D,m:M.D,kp:K.Dp,kf:K.Df,cp:C.Dp,cf:C.Df},{name:'Crédito',pil:'cr',pcls:'p-cr',pct:pcts.C,m:M.C,kp:K.Cp,kf:K.Cf,cp:C.Cp,cf:C.Cf},{name:'Prepago',pil:'pp',pcls:'p-pp',pct:pcts.P,m:M.P,kp:K.Pp,kf:K.Pf,cp:C.Pp,cf:C.Pf},{name:'Internacional',pil:'ix',pcls:'p-ix',pct:pcts.I,m:M.I,kp:K.Ip,kf:K.If,cp:C.Ip,cf:C.If}].filter(r=>r.pct>0);
+function rsf(p,f){let s=p>0?p.toFixed(2)+'%':'';if(f>0)s+=(s?' + ':'')+'$ '+f.toFixed(3)+'/tx';return s||'—';}
+function dH(d){if(d>0.005)return `<span class="dp">+${fmtUSD(d)}</span>`;if(d<-0.005)return `<span class="dn">−${fmtUSD(Math.abs(d))}</span>`;return `<span class="dz">$ 0.00</span>`;}
+let tb=`<thead><tr><th>Método</th><th class="r">Mix</th><th class="r">Tx/mes</th><th class="r">Volumen</th><th class="r"><span class="ptag pk">Kushki</span><br><span style="font-size:10px;color:var(--text-3);font-weight:400">Tasa condicionada</span></th><th class="r"><span class="ptag pc">${cn}</span><br><span style="font-size:10px;color:var(--text-3);font-weight:400">Tasa condicionada</span></th><th class="r">Ahorro Kushki</th></tr></thead><tbody>`;
+rows.forEach(r=>{tb+=`<tr><td><span class="mpill ${r.pcls}">${r.name}</span></td><td class="r mono">${r.pct.toFixed(1)}%</td><td class="r mono">${fmtN(r.m.t)}</td><td class="r mono">${fmtUSD(r.m.v)}</td><td class="r mono">${fmtUSD(r.m.kC)}<br><span style="font-size:10px;color:var(--text-3)">${rsf(r.kp,r.kf)}</span></td><td class="r mono">${fmtUSD(r.m.cC)}<br><span style="font-size:10px;color:var(--text-3)">${rsf(r.cp,r.cf)}</span></td><td class="r">${dH(r.m.cC-r.m.kC)}</td></tr>`;});
+tb+=`<tr class="tr"><td><b>TOTAL</b></td><td class="r mono"><b>100%</b></td><td class="r mono"><b>${fmtN(txT)}</b></td><td class="r mono"><b>${fmtUSD(vol)}</b></td><td class="r mono"><b>${fmtUSD(kT)}</b><br><span style="font-size:10px;color:var(--text-3)">${fmtPct(eK)} efectivo</span></td><td class="r mono"><b>${fmtUSD(cT)}</b><br><span style="font-size:10px;color:var(--text-3)">${fmtPct(eC)} efectivo</span></td><td class="r"><b>${dH(cT-kT)}</b></td></tr></tbody>`;
+document.getElementById('tbl').innerHTML=tb;
+const cols={db:'#00B2A4',cr:'#6366F1',pp:'#F59E0B',ix:'#EC4899'};
+const mc=Math.max(...rows.flatMap(r=>[r.m.kC,r.m.cC]),1);
+let bars='';
+rows.forEach(r=>{const kw=((r.m.kC/mc)*100).toFixed(1),cw=((r.m.cC/mc)*100).toFixed(1);bars+=`<div class="br"><div class="bml">Kushki · ${r.name}</div><div class="bt2"><div class="bf" style="width:${kw}%;background:${cols[r.pil]}">${fmtUSDshort(r.m.kC)}</div></div></div><div class="br" style="margin-top:-3px;margin-bottom:10px"><div class="bml" style="color:var(--text-3)">${cn} · ${r.name}</div><div class="bt2"><div class="bfc" style="width:${cw}%;background:${cols[r.pil]}">${fmtUSDshort(r.m.cC)}</div></div></div>`;});
+document.getElementById('bars').innerHTML=bars;
+document.getElementById('vdict').innerHTML=w?`<div class="vb win"><div class="vi win"><svg viewBox="0 0 16 16" fill="none" stroke="#16A34A" stroke-width="2"><path d="M3 8l3 3 7-7"/></svg></div><div><div class="vt win">Kushki resulta la opción más económica en costo total</div><div class="vbody">Con el mix de <b>${clN}</b>, Kushki genera un <b>ahorro mensual de ${fmtUSD(d)}</b> (${Math.abs(dP).toFixed(1)}% menos que ${cn}), equivalente a <b>${fmtUSD(d*12)} al año</b>.</div></div></div>`:`<div class="vb los"><div class="vi los"><svg viewBox="0 0 16 16" fill="none" stroke="#DC2626" stroke-width="2"><path d="M4 4l8 8M12 4l-8 8"/></svg></div><div><div class="vt los">Revisar condiciones — ${cn} resulta más barato con este mix</div><div class="vbody">${cn} tiene un costo <b>${fmtUSD(Math.abs(d))} mensual menor</b> para <b>${clN}</b>. Ajusta tarifas especialmente débito.</div></div></div>`;
+document.getElementById('pf').innerHTML=`Análisis preparado por ${clE} · ${tod} · Desarrollado por DHM`;
+document.getElementById('res').classList.add('on');
+setTimeout(()=>document.getElementById('res').scrollIntoView({behavior:'smooth',block:'start'}),80);
+}
+</script>
+</body>
+</html>
